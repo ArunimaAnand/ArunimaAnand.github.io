@@ -78,6 +78,27 @@ const projects = {
       "LLM evaluation"
     ]
   },
+  "skincare": {
+    "title": "Beyond Star Ratings: Skincare Dissatisfaction",
+    "summary": "Why do highly rated skincare products still disappoint some reviewers, and can we predict it for products we have never seen?",
+    "approach": "Joined 909K+ Sephora reviews across 2,261 products with catalog, skin-type, ingredient, and history features. Trained LightGBM on seven nested feature sets against logistic regression and matrix-factorization baselines, using chronological splits plus a holdout of product families launched after training. History features use only strictly earlier reviews, and the review's own rating and text are excluded to prevent leakage.",
+    "outcome": "On unseen products, average precision was 44% higher than logistic regression, with 2.34x precision lift over the base rate in the top 10% of predictions (paired bootstrap). The reviewer's past reviews and the product's track record carried most of the signal; skin type and ingredients added little.",
+    "tags": ["LightGBM", "Python", "Feature ablation", "Temporal holdout", "Bootstrap"]
+  },
+  "snaptrash": {
+    "title": "SnapTrash: CV + LLM Waste Intelligence",
+    "summary": "Turning photos of restaurant waste bins into structured data, forecasts, and alerts.",
+    "approach": "Photos upload to S3 and trigger AWS Lambda. Rekognition skips near-duplicate images, and a vision LLM (Grok Vision) classifies food and plastic items. Structured scan records land in Databricks Delta Lake, where notebooks compute a sustainability score and Prophet weekly forecasts that FastAPI serves to a React dashboard.",
+    "outcome": "An end-to-end pipeline from phone camera to live dashboard, with email and voice alerts when a ZIP code's plastic waste passes 150 kg a week. Built at DataHacks.",
+    "tags": ["AWS S3", "AWS Lambda", "Rekognition", "Vision LLM", "Databricks", "Prophet", "FastAPI", "React"]
+  },
+  "rna": {
+    "title": "Graph-Aware RNA Degradation Prediction",
+    "summary": "Predicting per-base RNA degradation from sequence, secondary structure, and loop type (Stanford OpenVaccine task) for an AI Coding Gym MLE challenge.",
+    "approach": "Computed ViennaRNA base-pair probability matrices and per-position features, then trained graph-aware recurrent models: message passing over sequence, pairing, and probability-weighted edges, convolutional mixing, bidirectional LSTM/GRU layers, and multi-head self-attention. Validated on high-quality folds only, down-weighted noisy training samples, and blended four model variants.",
+    "outcome": "Scored 0.20829 MCRMSE, ahead of every AI baseline on the leaderboard (best baseline: 0.20925).",
+    "tags": ["PyTorch", "Graph neural nets", "BiLSTM / GRU", "Self-attention", "Ensembling"]
+  },
   "ranking": {
     "title": "Personalized Ad Ranking for Housing",
     "summary": "Ranking housing listings and ads from browsing behavior and user–item affinity.",
@@ -96,102 +117,6 @@ $$('.project-open').forEach(button => button.addEventListener('click', () => { c
 $('#close-dialog').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => { if(e.target === dialog) { const r = dialog.getBoundingClientRect(); if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); } });
 dialog.addEventListener('close', () => { document.body.style.overflow = ''; opener?.focus(); });
-const skills = {
-  "languages": {
-    "tags": [
-      "Python",
-      "SQL",
-      "R",
-      "Pandas",
-      "NumPy",
-      "scikit-learn",
-      "statsmodels",
-      "NLTK"
-    ]
-  },
-  "ml": {
-    "tags": [
-      "XGBoost",
-      "LightGBM",
-      "Random Forest"
-    ]
-  },
-  "deep": {
-    "tags": [
-      "PyTorch",
-      "TensorFlow",
-      "Knowledge distillation"
-    ]
-  },
-  "genai": {
-    "tags": [
-      "BERT",
-      "LoRA",
-      "RAG",
-      "LLM-as-a-Judge"
-    ]
-  },
-  "systems": {
-    "tags": [
-      "PySpark",
-      "Databricks",
-      "AWS S3",
-      "AWS SageMaker",
-      "AWS Step Functions",
-      "Model deployment",
-      "Batch inference",
-      "Feature engineering",
-      "Model monitoring",
-      "Drift detection",
-      "Git"
-    ]
-  },
-  "analytics": {
-    "tags": [
-      "Statistical inference",
-      "Probabilistic modeling",
-      "Causal inference",
-      "A/B testing",
-      "Experimental design",
-      "Hypothesis testing",
-      "Regression",
-      "Time-series forecasting",
-      "Cross-validation",
-      "Calibration",
-      "Power BI",
-      "Tableau",
-      "Matplotlib",
-      "KPI dashboards",
-      "Cohort analysis",
-      "Product metrics"
-    ]
-  }
-};
-function skillTile(label, index, key) {
-  const tile = document.createElement('span'); tile.className = 'skill-tile'; tile.setAttribute('role','listitem');
-  const glyph = document.createElement('span'); glyph.className = 'skill-glyph'; glyph.setAttribute('aria-hidden','true');
-  const mono = {Python:'Py',SQL:'SQL',R:'R',NumPy:'np',Pandas:'pd','scikit-learn':'sk',statsmodels:'sm',NLTK:'nl'};
-  if(key === 'languages') glyph.textContent = mono[label] || label.slice(0,2);
-  const name = document.createElement('span'); name.className = 'skill-label'; name.textContent = label;
-  if(key === 'languages') tile.append(glyph);
-  else tile.classList.add('skill-text-only');
-  tile.append(name); return tile;
-}
-function renderSkills(key) {
-  const tags = skills[key].tags;
-  $('#skills-panel .skill-board').replaceChildren(...tags.map((tag, i) => skillTile(tag, i, key)));
-}
-function selectSkill(button) {
-  $$('.tool-tabs button').forEach(tab => {
-    tab.setAttribute('aria-selected', String(tab === button));
-    tab.tabIndex = tab === button ? 0 : -1;
-  });
-  $('#skills-panel').setAttribute('aria-labelledby', button.id);
-  renderSkills(button.dataset.skill);
-}
-selectSkill($('#tab-languages'));
-
-$$('.tool-tabs button').forEach((button, index, tabs) => { button.addEventListener('click', () => selectSkill(button)); button.addEventListener('keydown', e => { let next; if(['ArrowRight','ArrowDown'].includes(e.key)) next = (index + 1) % tabs.length; else if(['ArrowLeft','ArrowUp'].includes(e.key)) next = (index + tabs.length - 1) % tabs.length; else if(e.key === 'Home') next = 0; else if(e.key === 'End') next = tabs.length - 1; if(next !== undefined) { e.preventDefault(); tabs[next].focus(); selectSkill(tabs[next]); } }); });
 const sectionObserver = new IntersectionObserver(entries => { entries.forEach(entry => { if(entry.isIntersecting) { $$('.header nav a').forEach(link => { const current = link.hash === '#' + entry.target.id; link.classList.toggle('current', current); if(current) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); }); } }); }, {rootMargin:'-10% 0px -65% 0px'});
 $$('main section[id]').forEach(section => sectionObserver.observe(section));
 // Recommendations are verbatim, attributed content supplied by the portfolio owner.
@@ -219,3 +144,14 @@ async function loadRecommendations() {
   } catch { /* Keep the section hidden until verified recommendations are available. */ }
 }
 loadRecommendations();
+
+// Milestones: tap a medal to flip it and read the story
+const closeMedals = except => $$('.ms-button').forEach(b => { if (b !== except) { b.setAttribute('aria-expanded', 'false'); b.closest('.milestone').classList.remove('open'); } });
+$$('.ms-button').forEach(button => button.addEventListener('click', () => {
+  const open = button.getAttribute('aria-expanded') === 'true';
+  closeMedals(button);
+  button.setAttribute('aria-expanded', String(!open));
+  button.closest('.milestone').classList.toggle('open', !open);
+}));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMedals(); });
+document.addEventListener('click', e => { if (!e.target.closest('.milestone')) closeMedals(); });
