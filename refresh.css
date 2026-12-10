@@ -540,3 +540,14 @@ main > .section,main > section.section{padding-top:clamp(24px,2.6vw,32px)!import
 .timeline-item summary .work-location{display:inline-flex!important;margin:0 0 6px!important;vertical-align:middle}
 .timeline h3{margin-bottom:2px!important}
 .timeline-item .expand{top:22px!important}
+
+/* ---- Round 13 ---- */
+.project-grid{align-items:stretch!important}
+.project{display:flex!important;flex-direction:column}
+.project-body{flex:1;display:flex;flex-direction:column}
+.project-actions{margin-top:auto!important}
+.hero-portrait.sticky-photo{top:8px!important;right:-18px!important}
+.mac-body p{font-size:14px!important;line-height:1.6!important;margin-bottom:10px!important}
+.mac-body{padding:16px 20px!important}
+.about .about-content{max-width:460px;justify-self:end;align-self:center}
+@media(max-width:760px){.hero-portrait.sticky-photo{top:6px!important;right:-6px!important}.about .about-content{max-width:none;justify-self:stretch}}

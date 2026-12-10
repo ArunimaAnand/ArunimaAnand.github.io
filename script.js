@@ -155,3 +155,6 @@ $$('.ms-button').forEach(button => button.addEventListener('click', () => {
 }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMedals(); });
 document.addEventListener('click', e => { if (!e.target.closest('.milestone')) closeMedals(); });
+
+// auto-spin: spin the flower once when the page opens
+window.addEventListener('load', () => setTimeout(() => flower.click(), 700), { once: true });
