@@ -496,3 +496,47 @@ main > .journey::before,main > .toolkit-section::before,main > .offclock-section
 @media(max-width:760px){main > .section::before{height:9px!important;background-size:18px 9px!important;background-image:radial-gradient(circle at 9px 0,var(--bg) 8.5px,transparent 9px)!important}
   main > .journey::before,main > .toolkit-section::before,main > .offclock-section::before,main > .recommendations-section::before{background-image:radial-gradient(circle at 9px 0,var(--soft) 8.5px,transparent 9px)!important}
   body:after{background-size:42px 42px!important}}
+
+/* ---- Round 12: compact spacing ---- */
+:root{--section-space:clamp(26px,3vw,38px)!important}
+header.header{height:72px!important}
+.hero{min-height:0!important;padding-top:20px!important;padding-bottom:32px!important}
+main > .section{padding-block:var(--section-space)!important}
+main > .section h2,.section-intro h2,.section-heading h2{margin-bottom:14px!important}
+.eyebrow{margin-bottom:12px!important}
+.section-heading{margin-bottom:16px!important}
+.timeline-item{padding-bottom:14px!important;margin-bottom:14px!important}
+.timeline-date{margin-bottom:4px!important}
+.timeline-content p{margin-top:8px!important;margin-bottom:8px!important;line-height:1.6!important}
+.teaching-terms{margin-top:8px!important}
+.teaching-term{padding-bottom:10px!important}
+.project-grid{gap:16px!important}
+.project-diagram.art{height:128px!important}
+.project-body{padding:14px 16px!important}
+.project-meta{margin-bottom:6px!important}
+.project h3{margin-bottom:8px!important}
+.project-body>p:not(.project-meta){min-height:0!important;margin-bottom:10px}
+.project-open,.project-actions{margin-top:12px!important;padding-top:10px!important}
+.stack{margin-top:4px}
+.stack-row{padding-block:12px!important}
+.milestones{margin-top:0!important}
+.offclock-grid{padding-top:14px!important}
+.offclock-card{padding:30px 20px 20px!important}
+.mac-body{padding:18px 22px!important}
+.contact{padding-bottom:calc(var(--section-space) + 6px)!important}
+.say-hi-body{padding:18px 20px 20px!important}
+@media(max-width:760px){
+  header.header{height:auto!important;padding-block:12px!important}
+  .hero{padding-top:12px!important;padding-bottom:24px!important}
+  .stack-row{padding-block:10px!important}
+}
+main > .section,main > section.section{padding-top:clamp(24px,2.6vw,32px)!important;padding-bottom:clamp(24px,2.6vw,32px)!important}
+.project-diagram.art{height:112px!important}
+.project .tags{margin:8px 0!important}
+.project-actions{min-height:0!important}
+.project-actions .project-open,.project-actions .project-code{min-height:0!important;padding-block:2px!important}
+.journey{gap:40px!important}
+.timeline-item summary .timeline-date{display:inline-block!important;margin:0 14px 6px 0!important;vertical-align:middle}
+.timeline-item summary .work-location{display:inline-flex!important;margin:0 0 6px!important;vertical-align:middle}
+.timeline h3{margin-bottom:2px!important}
+.timeline-item .expand{top:22px!important}
