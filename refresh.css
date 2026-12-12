@@ -551,3 +551,6 @@ main > .section,main > section.section{padding-top:clamp(24px,2.6vw,32px)!import
 .mac-body{padding:16px 20px!important}
 .about .about-content{max-width:460px;justify-self:end;align-self:center}
 @media(max-width:760px){.hero-portrait.sticky-photo{top:6px!important;right:-6px!important}.about .about-content{max-width:none;justify-self:stretch}}
+
+/* ---- Round 14: accent line in the heading font, no italic serif ---- */
+main h2 em,.contact h2 em{font-family:var(--font-heading,'Manrope'),Arial,sans-serif!important;font-style:normal!important;font-weight:800!important;font-size:1em!important;letter-spacing:-.035em!important;color:var(--accent)!important}
