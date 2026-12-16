@@ -554,3 +554,13 @@ main > .section,main > section.section{padding-top:clamp(24px,2.6vw,32px)!import
 
 /* ---- Round 14: accent line in the heading font, no italic serif ---- */
 main h2 em,.contact h2 em{font-family:var(--font-heading,'Manrope'),Arial,sans-serif!important;font-style:normal!important;font-weight:800!important;font-size:1em!important;letter-spacing:-.035em!important;color:var(--accent)!important}
+
+/* ---- Round 15: phone fixes ---- */
+/* corners: pin to the full screen so they don't jump when the phone's browser bar hides or shows */
+body:after{top:0!important;bottom:auto!important;height:100vh!important;height:100lvh!important}
+.star-two svg{display:block}
+@media(max-width:760px){
+  body:after,body.berry:after{background-size:30px 30px!important}
+}
+/* bubbles live in the hero and scroll away with it, instead of following the screen */
+.flower-burst{position:absolute!important;inset:auto!important;top:0!important;left:0!important;width:100%!important}

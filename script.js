@@ -27,13 +27,18 @@ flower.addEventListener('click', () => {
 
   const still = reducedMotion.matches;
   const waves = still ? bubbleWaves.slice(0, 1) : bubbleWaves;
+  const hero = $('.hero');
+  flowerBurst.style.height = `${hero.offsetTop + hero.offsetHeight}px`;
   const origin = flower.getBoundingClientRect();
   const floor = flowerBurst.getBoundingClientRect();
   const x = origin.left + origin.width / 2 - floor.left;
   const y = origin.top + origin.height / 2 - floor.top;
   flowerBurst.style.setProperty('--origin-x', `${x}px`);
   flowerBurst.style.setProperty('--origin-y', `${y}px`);
-  flowerBurst.style.setProperty('--fall', `${floor.height - y - 7}px`);
+  const card = matchMedia('(max-width: 760px)').matches ? $('.code-sticker') : null;
+  const cardTop = card ? card.getBoundingClientRect().top - floor.top : Infinity;
+  const floorY = cardTop > y + 40 ? Math.min(floor.height, cardTop) : floor.height;
+  flowerBurst.style.setProperty('--fall', `${floorY - y - 7}px`);
   const bubbles = waves.flatMap((wave, waveIndex) => wave.map((label, index) => {
     const bubble = document.createElement('span');
     const lane = bubbleLanes[(index + waveIndex * 3) % bubbleLanes.length];
