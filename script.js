@@ -164,11 +164,3 @@ document.addEventListener('click', e => { if (!e.target.closest('.milestone')) c
 // auto-spin: spin the flower once when the page opens
 window.addEventListener('load', () => setTimeout(() => flower.click(), 700), { once: true });
 
-// phone menu
-const menuButton = $('.m-menu');
-const header = $('.header');
-function setMenu(open) { header.classList.toggle('menu-open', open); menuButton.setAttribute('aria-expanded', String(open)); }
-menuButton.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
-$$('.header nav a').forEach(link => link.addEventListener('click', () => setMenu(false)));
-document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
-document.addEventListener('click', event => { if (!header.contains(event.target)) setMenu(false); });
