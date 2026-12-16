@@ -906,3 +906,15 @@ main a:not(.button):not(.project-open)::before{content:none!important}
   .header nav a[target="_blank"]{border-bottom:0!important;text-decoration:underline!important;text-decoration-color:var(--accent)!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px!important}
   .header nav a[target="_blank"] .nav-arrow{width:.68em;height:.68em;margin-left:.28em;vertical-align:.02em}
 }
+
+/* ---- Round 22: phone only ---- */
+@media(max-width:760px){
+  /* little flower sits on the same line as "Welcome, I'm" */
+  .hero-copy .welcome-line{align-items:baseline!important}
+  .hero-copy .welcome-flower{font-size:21px!important;line-height:1!important;align-self:baseline!important;transform:none!important}
+  /* roles closer to the name: same gap as greeting → name */
+  .hero-roles{margin-top:-14px!important}
+  /* photo: up and to the right, a touch wider and shorter, clear of the code card */
+  .hero-portrait.sticky-photo{left:calc(50% + 58px)!important;top:18px!important;width:94px!important}
+  .hero-portrait img{aspect-ratio:1/1.05!important}
+}

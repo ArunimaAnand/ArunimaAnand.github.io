@@ -35,9 +35,7 @@ flower.addEventListener('click', () => {
   const y = origin.top + origin.height / 2 - floor.top;
   flowerBurst.style.setProperty('--origin-x', `${x}px`);
   flowerBurst.style.setProperty('--origin-y', `${y}px`);
-  const card = matchMedia('(max-width: 760px)').matches ? $('.code-sticker') : null;
-  const cardTop = card ? card.getBoundingClientRect().top - floor.top : Infinity;
-  const floorY = cardTop > y + 40 ? Math.min(floor.height, cardTop) : floor.height;
+  const floorY = floor.height;
   flowerBurst.style.setProperty('--fall', `${floorY - y - 7}px`);
   const bubbles = waves.flatMap((wave, waveIndex) => wave.map((label, index) => {
     const bubble = document.createElement('span');
