@@ -637,3 +637,138 @@ main a:not(.button):hover{text-decoration-color:var(--accent)!important}
 }
 @media(max-width:380px){.header nav a{font-size:11.5px!important}header.header{padding:0 8px 0 12px!important}.header .theme-button{width:30px!important;height:30px!important}}
 @media(max-width:340px){.header nav a{font-size:10.5px!important}}
+
+/* ---- Round 18 ---- */
+/* drawn arrow on every outside link (same look on every device, never an emoji) */
+a[target="_blank"]:not(.button)::after{content:'';display:inline-block;width:.68em;height:.68em;margin-left:.28em;vertical-align:.02em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9 9 3M4.2 3H9v4.8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9 9 3M4.2 3H9v4.8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.header nav a[target="_blank"]{text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:4px!important;text-decoration-color:color-mix(in srgb,var(--accent) 60%,transparent)!important}
+.header nav a[target="_blank"]::after{position:static!important;border:0!important;transform:none!important;opacity:1!important;bottom:auto!important;left:auto!important}
+.m-menu,.m-drawer{display:none}
+
+/* highlights: on phones, fade to the description instead of a 3D flip (phones show the medal through the flip) */
+@media(max-width:760px){
+  .ms-inner{transition:none!important;transform:none!important}
+  .milestone.open .ms-inner{transform:none!important}
+  .ms-front,.ms-back{transition:opacity .25s ease!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
+  .ms-back{transform:none!important;opacity:0;pointer-events:none}
+  .milestone.open .ms-back{opacity:1}
+  .milestone.open .ms-front{opacity:0}
+}
+
+@media(max-width:760px){
+  /* top bar: theme on the left, Resume / LinkedIn / GitHub in the middle, menu on the right */
+  header.header{display:flex!important;align-items:center;justify-content:space-between;gap:10px!important;height:54px!important;padding:0 14px!important}
+  .header .theme-button{order:1!important;width:34px!important;height:34px!important;margin:0!important}
+  .header nav{order:2!important;flex:1;justify-content:center!important;gap:18px!important}
+  .header nav a:nth-child(-n+4){display:none!important}
+  .header nav a{font-size:13.5px!important;font-weight:600!important}
+  .m-menu{order:3;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);cursor:pointer;flex:none}
+  .m-menu-bars{display:grid;gap:3.5px;width:15px}
+  .m-menu-bars i{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+  .menu-open .m-menu-bars i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+  .menu-open .m-menu-bars i:nth-child(2){opacity:0}
+  .menu-open .m-menu-bars i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+  .header.menu-open .m-drawer{display:flex;flex-direction:column;position:absolute;top:calc(100% + 6px);right:12px;width:180px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 14px 30px rgba(77,40,57,.16);z-index:80}
+  .m-drawer a{padding:11px 14px;border-radius:9px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+  .m-drawer a:hover,.m-drawer a:focus-visible{background:var(--soft)}
+  html{scroll-padding-top:64px}
+
+  /* hero: centered, smaller */
+  .hero{padding-top:20px!important;padding-bottom:16px!important;gap:6px!important}
+  .hero-copy,.hero-copy h1{text-align:center!important}
+  .hero-copy .welcome-line,.intro-location{justify-content:center!important}
+  .hero-roles{align-items:center!important;margin-inline:auto!important;width:fit-content}
+  .hero-copy .welcome-line{font-size:17px!important}
+  .hero-name{font-size:52px!important;line-height:1.02!important}
+  .hero-roles{font-size:13.5px!important;gap:4px!important;margin-top:10px!important}
+  .intro-location{font-size:13.5px!important;margin-top:10px!important}
+
+  /* flower: two crossing rings, smaller photo off to the side, code card tucked under the flower */
+  .hero-art{height:330px!important;max-width:350px}
+  .orbit-one{left:6px!important;top:10px!important;width:250px!important;height:150px!important;transform:rotate(-28deg)!important}
+  .orbit-two{display:block!important;left:6px!important;top:10px!important;width:250px!important;height:150px!important;transform:rotate(28deg)!important}
+  .hero-flower{left:68px!important;top:14px!important;width:128px!important;height:128px!important}
+  .star-one{left:14px!important;top:8px!important;font-size:22px!important}
+  .hero-portrait.sticky-photo{right:2px!important;top:6px!important;width:96px!important;padding:5px 5px 16px!important}
+  .code-sticker{top:132px!important;left:4px!important;right:4px!important;width:auto!important;padding:10px 13px!important;transform:rotate(-2deg)!important}
+  .code-sticker pre{font-size:9px!important;line-height:1.75!important;margin-top:6px!important}
+
+  /* tighter sections */
+  main > .section{padding-top:22px!important;padding-bottom:22px!important}
+  .section-heading,.section-intro{margin-bottom:14px!important}
+  main h2,.section-heading h2,.section-intro h2{font-size:30px!important;line-height:1.05!important}
+  .eyebrow{font-size:13px!important;margin-bottom:6px!important}
+  .mac-body{padding:14px 16px!important}
+  .mac-body p{font-size:13.5px!important;line-height:1.55!important}
+
+  /* work: closed by default (script), compact rows */
+  .timeline-item{padding-bottom:10px!important;margin-bottom:10px!important}
+  .timeline-item h3{font-size:19px!important}
+  .timeline-role{font-size:13px!important}
+  .timeline-item summary .timeline-date,.timeline-item summary .work-location{font-size:11px!important;margin-bottom:3px!important}
+
+  /* projects: swipe sideways */
+  .project-grid{display:flex!important;grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-inline:-24px;padding:4px 24px 14px!important;scroll-padding-inline:24px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .project-grid::-webkit-scrollbar{display:none}
+  .project{flex:0 0 76%!important;scroll-snap-align:start;min-width:0}
+  .project-art,.project-diagram.art{height:92px!important}
+  .project-body{padding:11px 13px!important}
+  .project h3{font-size:17px!important;line-height:1.2!important}
+  .project-body p{font-size:12.5px!important;line-height:1.5!important}
+  .project .tags,.project-tags{display:none!important}
+  .project-meta{font-size:10px!important}
+  .project .mac-bar span{font-size:11px!important}
+
+  /* toolbox: label and items on one line */
+  .stack-row{display:grid!important;grid-template-columns:30px 118px 1fr!important;align-items:center;column-gap:10px!important;padding-block:8px!important}
+  .stack-row h3{font-size:13px!important;line-height:1.25!important;margin:0!important}
+  .stack-icon{width:30px!important;height:30px!important}
+  .stack-icon svg{width:24px!important;height:24px!important}
+  .stack-items{grid-column:auto!important;font-size:12px!important;line-height:1.45!important;gap:2px 6px!important;margin:0!important}
+  .stack-items li:not(:last-child):after{font-size:7px!important;margin-left:6px}
+
+  /* highlights: compact */
+  .milestones{gap:6px!important}
+  .ms-medal,.ms-medal .medal{width:40px!important;height:50px!important}
+  .ms-front{grid-template-columns:40px 1fr!important;column-gap:12px!important;padding:5px 0!important}
+  .ms-front strong{font-size:14px!important}
+  .ms-where{font-size:12px!important}
+  .ms-back{padding:10px 13px!important;font-size:12.5px!important}
+
+  /* off the clock: compact cards */
+  .offclock-grid{grid-template-columns:1fr 1fr!important;gap:22px 10px!important;padding-top:18px!important}
+  .offclock-card{padding:22px 12px 12px!important}
+  .offclock-card h3{font-size:15px!important;padding-right:30px!important;margin-bottom:4px!important}
+  .offclock-card p{font-size:12px!important;line-height:1.45!important;margin:0!important}
+  .oc-link{font-size:12px!important}
+  .sticker{width:44px!important;height:44px!important;top:-18px!important;right:8px!important}
+}
+.header nav a[target="_blank"]::after{display:inline-block!important;content:''!important;width:.62em!important;height:.62em!important;background:currentColor!important}
+@media(max-width:760px){
+  .hero-roles{align-items:flex-start!important}
+  .hero-roles span{text-align:left!important}
+  .section-heading{gap:8px!important}
+  .section-heading .text-link{margin-top:6px!important}
+  .stack-row > *{grid-row:1!important}
+  .stack-row .stack-icon{grid-column:1!important}
+  .stack-row h3{grid-column:2!important}
+  .stack-row .stack-items{grid-column:3!important}
+}
+@media(max-width:760px){
+  /* toolbox: label then the items, flowing in one paragraph */
+  .stack-row{display:flex!important;flex-wrap:wrap;align-items:center;gap:3px 7px!important;padding-block:9px!important}
+  .stack-row .stack-icon{width:24px!important;height:24px!important;flex:none}
+  .stack-row .stack-icon svg{width:20px!important;height:20px!important}
+  .stack-row h3{font-size:13px!important;margin:0 2px 0 0!important;white-space:nowrap}
+  .stack-row h3:after{content:':'}
+  .stack-row .stack-items{display:contents!important}
+  .stack-row .stack-items li{font-size:12.5px!important;line-height:1.5!important;white-space:nowrap}
+  /* highlights: each row only as tall as what's showing */
+  .ms-inner{position:relative!important}
+  .ms-back{position:absolute!important;top:0;left:0;right:0}
+  .milestone.open .ms-back{position:relative!important}
+  .milestone.open .ms-front{position:absolute!important;top:0;left:0;right:0}
+  .milestones{gap:4px!important}
+}
