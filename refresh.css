@@ -863,3 +863,9 @@ main a:not(.button):not(.project-open)::before{content:none!important}
 @media(max-width:760px){.header nav a[target="_blank"]::after{content:none!important;display:none!important}}
 /* About: company names are underlined pink links, not bold */
 .about-content a.about-org{color:var(--accent)!important;font-weight:inherit!important}
+
+/* ---- Laptop top bar: Resume / LinkedIn / GitHub underlined in pink, arrow like the work links ---- */
+@media(min-width:761px){
+  .header nav a[target="_blank"]{border-bottom:0!important;text-decoration:underline!important;text-decoration-color:var(--accent)!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px!important}
+  .header nav a[target="_blank"] .nav-arrow{width:.68em;height:.68em;margin-left:.28em;vertical-align:.02em}
+}
