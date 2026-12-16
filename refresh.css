@@ -564,3 +564,44 @@ body:after{top:0!important;bottom:auto!important;height:100vh!important;height:1
 }
 /* bubbles live in the hero and scroll away with it, instead of following the screen */
 .flower-burst{position:absolute!important;inset:auto!important;top:0!important;left:0!important;width:100%!important}
+
+/* ---- Round 16: phone layout ---- */
+.project-art:after{content:none!important}
+.m-brand,.m-menu{display:none}
+/* taller polaroid everywhere, so the photo isn't stretched wide */
+.hero-portrait img{aspect-ratio:4/5;width:100%;height:auto;object-fit:cover;object-position:50% 30%}
+
+@media(max-width:760px){
+  /* no corner frames on phone */
+  body:after,body.berry:after{content:none!important;display:none!important}
+
+  /* header: name on the left, theme + menu on the right, links in a dropdown */
+  header.header{position:sticky!important;top:0;z-index:70;display:flex!important;align-items:center;gap:10px;height:64px!important;padding:0 20px!important;background:var(--bg)!important;border-bottom:1px solid var(--line)!important}
+  .m-brand{display:inline-flex;align-items:center;gap:7px;margin-right:auto;color:var(--ink);font:800 17px/1 var(--font-heading,'Manrope'),Arial,sans-serif;letter-spacing:-.02em;text-decoration:none}
+  .m-brand span{color:var(--accent);font-size:19px}
+  .header .theme-button{order:2;width:40px!important;height:40px!important;margin:0!important;flex:none}
+  .m-menu{order:3;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--card);cursor:pointer;flex:none;padding:0}
+  .m-menu-bars{display:grid;gap:4px;width:16px}
+  .m-menu-bars i{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+  .menu-open .m-menu-bars i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .menu-open .m-menu-bars i:nth-child(2){opacity:0}
+  .menu-open .m-menu-bars i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .header nav{display:none!important}
+  .header.menu-open nav{display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;position:absolute;top:calc(100% + 8px);right:16px;left:16px;gap:0!important;padding:8px!important;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 14px 30px rgba(77,40,57,.16)}
+  .header.menu-open nav a{display:block!important;grid-column:auto!important;padding:13px 14px!important;border-radius:10px;font-size:16px!important;font-weight:600;text-align:left!important;color:var(--ink)!important;border:0!important}
+  .header.menu-open nav a:after,.header nav a.current:after{display:none!important}
+  .header.menu-open nav a:hover,.header.menu-open nav a:focus-visible{background:var(--soft)}
+  .header.menu-open nav a:nth-child(5){border-top:1px solid var(--line)!important;border-radius:0 0 10px 10px;margin-top:4px}
+  html{scroll-padding-top:76px}
+
+  /* hero art: flower and photo side by side, code card underneath */
+  .hero-art{position:relative!important;height:420px!important;width:100%!important;max-width:360px;margin:0 auto!important;transform:none!important}
+  .orbit-two{display:none!important}
+  .orbit-one{left:-4px!important;top:22px!important;right:auto!important;bottom:auto!important;width:220px!important;height:200px!important;transform:rotate(-14deg)!important}
+  .star-one{left:2px!important;top:18px!important;right:auto!important;bottom:auto!important;font-size:26px!important}
+  .hero-flower{translate:none!important;left:24px!important;top:48px!important;right:auto!important;bottom:auto!important;width:150px!important;height:150px!important}
+  .hero-flower svg{width:100%!important;height:100%!important}
+  .hero-portrait.sticky-photo{left:auto!important;right:6px!important;top:30px!important;bottom:auto!important;width:132px!important;padding:7px 7px 22px!important;transform:rotate(5deg)!important}
+  .code-sticker{left:0!important;right:0!important;top:248px!important;bottom:auto!important;width:100%!important;transform:rotate(-2deg)!important}
+  .hero{padding-bottom:24px!important}
+}
